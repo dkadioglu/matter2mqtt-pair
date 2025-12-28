@@ -36,7 +36,7 @@ type DeviceConfig struct {
 type PairRequest struct {
 	Code   string `json:"code"`
 	Name   string `json:"name"`
-	NodeID uint64 `json:"node_id"`
+	NodeID uint64 `json:"node_id,string"`
 }
 
 type UnpairRequest struct {
@@ -134,8 +134,8 @@ func main() {
 	}
 
 	// API handlers
-	http.HandleFunc("/api/pair", handlePair(finalDevicesPath, *storagePath, *chipToolPath))
-	http.HandleFunc("/api/unpair", handleUnpair(finalDevicesPath, *storagePath, *chipToolPath))
+	http.HandleFunc("/api/pair", handlePair(finalDevicesPath, finalStoragePath, finalChipToolPath))
+	http.HandleFunc("/api/unpair", handleUnpair(finalDevicesPath, finalStoragePath, finalChipToolPath))
 	http.HandleFunc("/api/devices", handleListDevices(finalDevicesPath))
 
 	// SPA/static handler
